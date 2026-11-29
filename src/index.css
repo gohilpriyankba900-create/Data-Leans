@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f6f3ec;
+  --bg-surface: #ffffff;
+  --bg-elevated: #efebe0;
+  --border-subtle: rgba(10, 10, 15, 0.1);
+  --border-strong: rgba(10, 10, 15, 0.2);
+  --text-primary: #0e0e14;
+  --text-secondary: #4e4e5e;
+  --text-muted: #767687;
+  --accent-lime: #5a8200;
+  --accent-lime-fill: #c6ff3d;
+  --accent-lime-ink: #0a0a0f;
+  --accent-coral: #d9482b;
+  --accent-cyan: #0b838a;
+  --grid-line: rgba(10, 10, 15, 0.08);
+  --dot-grid: rgba(10, 10, 15, 0.09);
+  --spotlight-color: rgba(90, 130, 0, 0.08);
+}
+
+.dark {
+  --bg-canvas: #0a0a0f;
+  --bg-surface: #12121a;
+  --bg-elevated: #181823;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #f3f3f7;
+  --text-secondary: #b0b0c0;
+  --text-muted: #737388;
+  --accent-lime: #c6ff3d;
+  --accent-lime-fill: #c6ff3d;
+  --accent-lime-ink: #0a0a0f;
+  --accent-coral: #ff6b4a;
+  --accent-cyan: #5ce1e6;
+  --grid-line: rgba(255, 255, 255, 0.07);
+  --dot-grid: rgba(255, 255, 255, 0.08);
+  --spotlight-color: rgba(198, 255, 61, 0.09);
+}
+
+@layer base {
+  html {
+    font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #c6ff3d;
+    color: #0a0a0f;
+  }
+}
+
+.font-serif-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.font-mono-data {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Faint dotted grid backdrop */
+.bg-noir-dots {
+  background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Subtle CSS-only film-grain overlay */
+.noir-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-lime);
+}
+
+/* Skeleton shimmer */
+@keyframes noir-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-surface) 25%,
+    var(--bg-elevated) 50%,
+    var(--bg-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: noir-shimmer 1.6s infinite linear;
+}
+
+/* Animated dashed border for upload zone */
+@keyframes dash-pulse {
+  0%,
+  100% {
+    border-color: var(--border-strong);
+  }
+  50% {
+    border-color: var(--accent-lime);
+  }
+}
+
+.upload-dash-pulse {
+  animation: dash-pulse 3.2s ease-in-out infinite;
+}
+
+/* Print stylesheet: clean white page with black text */
+@media print {
+  @page {
+    margin: 14mm;
+    size: A4;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-surface {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #d4d4d8 !important;
+    box-shadow: none !important;
+  }
+
+  .print-text-black {
+    color: #000000 !important;
+  }
+
+  .print-text-muted {
+    color: #52525b !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upload-dash-pulse,
+  .skeleton-shimmer {
+    animation: none;
+  }
+}
